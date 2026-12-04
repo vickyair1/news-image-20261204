@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Friday 4 December 2026 front page, drawn entirely in code.
 
-A 1024x1024 broadsheet built to be read at thumbnail size: three
+A 1024x1024 broadsheet built to be read at thumbnail size: a deck
+naming the day, a navy band of the day's six key figures, three
 lead stories with tall drawn scenes and big number badges, twelve
-more pictured stories, a navy band of the day's six key figures, a
-strip of what is still due today, a pinned world map, and eighteen
-further dated stories. Every story carries its source and a
-confidence chip; news from earlier days is fenced off at the foot.
+more pictured stories, a pinned world map, and sixteen further
+dated stories. Every story carries its source and a confidence
+chip; news from earlier days is fenced off at the foot.
 
 No network, no clock, no randomness: the same bytes every run.
 Usage: python3 draw.py [output.png]
@@ -15,7 +15,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-from data import ALSO, CARDS, DATE_CHECK, FOOTER, HEROES, NUMBERS, PINS, TONIGHT
+from data import ALSO, CARDS, DATE_CHECK, DECK, FOOTER, HEROES, NUMBERS, PINS
 
 PAGE_W = 1024
 PAGE_H = 1024
@@ -29,6 +29,7 @@ GOLD = (212, 175, 55)
 CREAM = (246, 238, 218)
 WHITE = (255, 255, 255)
 GREEN = (22, 128, 74)
+ORANGE = (240, 130, 40)
 
 SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -49,7 +50,6 @@ def F(path, size):
 
 
 def wrap_text(d, text, fnt, width):
-    """Greedy word wrap to a pixel width."""
     out, cur = [], ""
     for word in text.split():
         trial = word if cur == "" else cur + " " + word
@@ -93,9 +93,9 @@ def pin_number(d, x, y, num, r=12):
 
 
 def badge(d, x_right, y_bottom, label, big=False):
-    fnt = F(SANS_B, 15 if big else 11)
+    fnt = F(SANS_B, 16 if big else 11)
     w = int(d.textlength(label, font=fnt)) + 16
-    hgt = 25 if big else 19
+    hgt = 27 if big else 19
     d.rectangle([x_right - w, y_bottom - hgt, x_right, y_bottom], fill=RED)
     d.text((x_right - w + 8, y_bottom - hgt + (5 if big else 3)), label, font=fnt, fill=WHITE)
 
@@ -108,7 +108,6 @@ def tag(d, x, y, label):
 
 
 # ------------------------------------------------------------ scenes
-# Small local helpers keep each scene a short list of shapes.
 def _box(d, x0, y0, x1, y1, fill, outline=None, width=1):
     d.rectangle([x0, y0, x1, y1], fill=fill, outline=outline, width=width)
 
@@ -123,7 +122,6 @@ def _flame(d, cx, base_y, tall, wide=11):
 
 
 def _flag(d, x, top, hgt, stripes, canton=None):
-    """Vertical flagpole at x with horizontal stripes; optional canton."""
     d.line([x, top, x, top + hgt + 16], fill=INK, width=2)
     band = hgt // len(stripes)
     for i, col in enumerate(stripes):
@@ -132,109 +130,168 @@ def _flag(d, x, top, hgt, stripes, canton=None):
         _box(d, x, top, x + 9, top + hgt, canton)
 
 
+def _star(d, cx, cy, r, fill):
+    pts = []
+    import math
+    for i in range(16):
+        ang = i * math.pi / 8
+        rr = r if i % 2 == 0 else r // 3
+        pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+    d.polygon(pts, fill=fill)
+
+
 def sc_mall(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (40, 44, 58))
-    g = y + h - 24
-    mx, mw, mh = x + 66, 210, 92
-    _box(d, mx, g - mh, mx + mw, g, (196, 188, 168))
+    _box(d, x, y, x + w, y + h, (34, 38, 54))
+    _disc(d, x + w - 40, y + 26, 15, 15, (246, 238, 218))
+    g = y + h - 30
+    mx, mw, mh = x + 58, 224, 92
+    _box(d, mx, g - mh, mx + mw, g, (206, 198, 176))
     _box(d, mx - 8, g - mh - 8, mx + mw + 8, g - mh, (90, 84, 70))
     for r in range(3):
         for c in range(7):
-            wx = mx + 12 + c * 28
-            wy = g - mh + 12 + r * 28
-            _box(d, wx, wy, wx + 20, wy + 20, (52, 54, 60) if (r + c) % 3 else (150, 176, 200))
-    _flame(d, mx + 52, g - mh - 8, 30, 22)
-    _flame(d, mx + 156, g - mh - 8, 22, 16)
-    for i in range(4):
-        _disc(d, mx + 58 + i * 30, g - mh - 36 - i * 5, 18, 8, (140, 140, 148))
-    _box(d, x + 22, g - 66, x + 52, g - 36, (36, 72, 150))
-    d.text((x + 29, g - 60), "M", font=F(SANS_B, 16), fill=WHITE)
-    d.line([x + 37, g - 36, x + 37, g], fill=WHITE, width=3)
-    dx, dy = x + 84, y + 22
-    d.line([dx - 54, dy - 8, dx - 8, dy + 2], fill=(230, 90, 70), width=3)
-    _disc(d, dx, dy + 1, 10, 5, WHITE)
-    d.line([dx - 17, dy - 7, dx + 17, dy + 7], fill=WHITE, width=3)
-    d.line([dx - 17, dy + 7, dx + 17, dy - 7], fill=WHITE, width=3)
+            wx = mx + 14 + c * 30
+            wy = g - mh + 14 + r * 30
+            _box(d, wx, wy, wx + 21, wy + 21, (52, 54, 60) if (r + c) % 3 else (150, 176, 200))
+    _flame(d, mx + 56, g - mh - 8, 30, 22)
+    _flame(d, mx + 168, g - mh - 8, 22, 16)
+    for i in range(5):
+        _disc(d, mx + 62 + i * 34, g - mh - 34 - i * 3, 18, 8, (150, 150, 158))
+    _box(d, x + 20, g - 74, x + 52, g - 42, (36, 72, 150))
+    d.text((x + 28, g - 68), "M", font=F(SANS_B, 17), fill=WHITE)
+    d.line([x + 36, g - 42, x + 36, g], fill=WHITE, width=3)
+    dx, dy = x + 92, y + 24
+    d.line([dx - 60, dy - 8, dx - 8, dy + 2], fill=(230, 90, 70), width=3)
+    _disc(d, dx, dy + 1, 11, 5, WHITE)
+    d.line([dx - 18, dy - 8, dx + 18, dy + 8], fill=WHITE, width=3)
+    d.line([dx - 18, dy + 8, dx + 18, dy - 8], fill=WHITE, width=3)
     _box(d, x, g, x + w, y + h, (56, 56, 62))
+    for i in range(7):
+        cx = x + 104 + i * 34
+        _box(d, cx - 4, g + 13, cx + 4, g + 24, (240, 236, 220))
+        _disc(d, cx, g + 8, 2, 5, (250, 190, 70))
+    tag(d, x + 8, y + h - 26, "KYIV · DAY OF MOURNING")
+
+
+def sc_hormuz(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (24, 44, 74))
+    sea = y + h - 46
+    _box(d, x, sea, x + w, y + h, (30, 84, 130))
     for i in range(6):
-        cx = x + 100 + i * 34
-        _box(d, cx - 4, g + 10, cx + 4, g + 20, (240, 236, 220))
-        _disc(d, cx, g + 6, 2, 4, (250, 190, 70))
-    tag(d, x + 8, y + h - 26, "KYIV · OASIS MALL")
+        d.arc([x + 12 + i * 56, sea + 10, x + 44 + i * 56, sea + 22], start=180, end=360, fill=(150, 196, 230), width=2)
+    hx, hw = x + 36, 236
+    hy = sea - 26
+    d.polygon([(hx, hy), (hx + hw, hy), (hx + hw - 22, hy + 22), (hx + 18, hy + 22)], fill=(40, 46, 56))
+    _box(d, hx + 18, hy - 14, hx + 120, hy, (150, 60, 44))
+    _box(d, hx + 196, hy - 30, hx + 228, hy, WHITE)
+    _box(d, hx + 204, hy - 38, hx + 228, hy - 30, (206, 32, 40))
+    for i in range(5):
+        _disc(d, hx + 34 + i * 20, hy + 8, 3, 3, (250, 210, 90))
+    _star(d, hx + hw + 16, hy + 2, 26, (250, 200, 80))
+    _star(d, hx + hw + 16, hy + 2, 15, (240, 120, 40))
+    d.line([x + 20, y + 34, x + w - 70, y + 34], fill=(246, 238, 218), width=2)
+    for i in range(5):
+        _disc(d, x + 40 + i * 48, y + 34, 3, 3, (246, 238, 218))
+    mx, my = x + w - 44, sea + 26
+    _disc(d, mx, my, 11, 11, INK, outline=WHITE, width=1)
+    for a in range(8):
+        import math
+        d.line([mx + 10 * math.cos(a * math.pi / 4), my + 10 * math.sin(a * math.pi / 4),
+                mx + 17 * math.cos(a * math.pi / 4), my + 17 * math.sin(a * math.pi / 4)], fill=INK, width=3)
+    _flag(d, x + 16, y + 10, 18, [(22, 128, 74), WHITE, (206, 32, 40)])
+    tag(d, x + 8, y + h - 26, "STRAIT OF HORMUZ")
+
+
+def sc_kim(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (250, 214, 160))
+    _box(d, x, y, x + w, y + 46, (206, 160, 110))
+    _disc(d, x + 52, y + 44, 20, 20, (250, 210, 90))
+    g = y + h - 34
+    hx, hw, hh = x + w - 132, 108, 50
+    _box(d, hx, g - hh, hx + hw, g, (196, 60, 48))
+    d.polygon([(hx - 10, g - hh), (hx + hw + 10, g - hh), (hx + hw - 18, g - hh - 18), (hx + 18, g - hh - 18)], fill=(150, 40, 36))
+    for i in range(4):
+        _box(d, hx + 12 + i * 24, g - hh + 12, hx + 22 + i * 24, g - 8, (246, 220, 150))
+    _box(d, x + 108, y + 14, x + 240, y + 36, WHITE, outline=INK, width=1)
+    d.text((x + 116, y + 19), "TO PYONGYANG", font=F(SANS_B, 11), fill=INK)
+    d.polygon([(x + 246, y + 25), (x + 262, y + 19), (x + 262, y + 31)], fill=RED)
+    _flag(d, x + w - 44, y + 10, 18, [(206, 32, 40)])
+    _disc(d, x + w - 37, y + 16, 3, 3, (250, 210, 60))
+    ty = g + 2
+    _box(d, x + 10, ty, x + w - 10, ty + 24, (34, 92, 58))
+    _box(d, x + 10, ty + 10, x + w - 10, ty + 13, GOLD)
+    for i in range(7):
+        _box(d, x + 22 + i * 42, ty + 5, x + 44 + i * 42, ty + 18, (220, 232, 240))
+    _box(d, x, g + 28, x + w, y + h, (120, 110, 96))
+    tag(d, x + 8, y + h - 26, "DAWN RETURN")
 
 
 def sc_senate(d, x, y, w, h):
     _box(d, x, y, x + w, y + h, (230, 220, 198))
-    _box(d, x + 20, y + 22, x + w - 20, y + 52, (110, 84, 54))
+    _box(d, x + 14, y + 8, x + w - 14, y + 28, (110, 84, 54))
     for i in range(7):
-        cx = x + 61 + i * 36
-        _disc(d, cx, y + 37, 9, 9, (70, 56, 44))
-        _box(d, cx - 3, y + 44, cx + 3, y + 52, (52, 58, 78))
-    _box(d, x + 20, y + 52, x + w - 20, y + 58, (150, 122, 84))
-    _box(d, x + 108, y + 96, x + w - 108, y + 106, (150, 122, 84))
-    cx = x + w // 2
-    _disc(d, cx, y + 83, 11, 11, (70, 56, 44))
-    d.polygon([(cx - 18, y + 108), (cx, y + 92), (cx + 18, y + 108)], fill=(52, 58, 78))
-    d.line([cx + 14, y + 98, cx + 26, y + 84], fill=INK, width=2)
-    _disc(d, cx + 27, y + 83, 4, 4, INK)
-    gx, gy = x + w - 92, y + 66
-    _box(d, gx, gy, gx + 56, gy + 56, (28, 60, 40), outline=GOLD, width=2)
-    d.text((gx + 9, gy + 18), "GPU", font=F(SANS_B, 16), fill=(140, 230, 160))
+        cx = x + 36 + i * 30
+        _disc(d, cx, y + 18, 7, 7, (70, 56, 44))
+    _box(d, x + 14, y + 28, x + w - 14, y + 32, (150, 122, 84))
+    cx = x + 126
+    _disc(d, cx, y + 44, 8, 8, (70, 56, 44))
+    d.polygon([(cx - 13, y + h - 4), (cx, y + 50), (cx + 13, y + h - 4)], fill=(52, 58, 78))
+    gx, gy = x + w - 62, y + 34
+    _box(d, gx, gy, gx + 40, gy + 20, (28, 60, 40), outline=GOLD, width=2)
+    d.text((gx + 6, gy + 3), "GPU", font=F(SANS_B, 11), fill=(140, 230, 160))
+    _box(d, x + 14, y + 36, x + 96, y + 56, None, outline=RED, width=3)
+    d.text((x + 21, y + 40), "SMUGGLED", font=F(SANS_B, 10), fill=RED)
+
+
+def sc_italy(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (196, 222, 238))
+    _box(d, x + 16, y + 16, x + 80, y + h - 10, (206, 190, 160))
+    for i in range(3):
+        ax = x + 22 + i * 19
+        _box(d, ax, y + 28, ax + 12, y + h - 16, (120, 100, 70))
+        d.pieslice([ax, y + 20, ax + 12, y + 32], start=180, end=360, fill=(120, 100, 70))
+    ty = y + h - 30
+    _box(d, x + 96, ty - 16, x + w - 14, ty, (206, 32, 40))
+    _box(d, x + 96, ty - 16, x + w - 14, ty - 11, WHITE)
     for i in range(4):
-        d.line([gx + 8 + i * 14, gy - 8, gx + 8 + i * 14, gy], fill=GOLD, width=3)
-        d.line([gx + 8 + i * 14, gy + 56, gx + 8 + i * 14, gy + 64], fill=GOLD, width=3)
-    _box(d, x + 24, y + 78, x + 116, y + 104, None, outline=RED, width=3)
-    d.text((x + 31, y + 83), "SMUGGLED", font=F(SANS_B, 13), fill=RED)
-    tag(d, x + 8, y + h - 26, "SENATE BANKING · THURSDAY")
+        _box(d, x + 104 + i * 30, ty - 9, x + 120 + i * 30, ty - 3, (220, 232, 240))
+    d.line([x + 90, ty + 2, x + w - 10, ty + 2], fill=INK, width=2)
+    px = x + 112
+    d.line([px, y + 10, px, y + 34], fill=INK, width=2)
+    _box(d, px - 26, y + 6, px + 26, y + 24, WHITE, outline=RED, width=2)
+    d.text((px - 21, y + 9), "STRIKE", font=F(SANS_B, 10), fill=RED)
+    d.line([x + w - 40, y + 12, x + w - 18, y + 34], fill=RED, width=4)
+    d.line([x + w - 18, y + 12, x + w - 40, y + 34], fill=RED, width=4)
 
 
-def sc_elnino(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (14, 26, 54))
-    cx, cy = x + 116, y + h // 2 + 4
-    for r, col in [(62, (180, 40, 40)), (48, (226, 90, 40)), (34, (240, 140, 40)), (20, (250, 200, 80))]:
-        _disc(d, cx, cy, r, r * 2 // 3, col)
-    d.text((cx - 26, cy - 8), "PACIFIC", font=F(SANS_B, 11), fill=WHITE)
-    _disc(d, x + 38, y + 31, 20, 13, (70, 160, 90))
-    _disc(d, x + 214, y + 28, 18, 12, (226, 170, 80))
-    tx = x + w - 112
-    d.rounded_rectangle([tx, y + 12, tx + 30, y + h - 42], radius=14, outline=WHITE, width=3)
-    _box(d, tx + 7, y + 20, tx + 23, y + h - 48, (226, 60, 50))
-    _disc(d, tx + 15, y + h - 29, 23, 23, (226, 60, 50), outline=WHITE, width=3)
-    d.line([tx + 30, y + 22, tx + 54, y + 22], fill=WHITE, width=3)
-    d.text((tx + 56, y + 13), "3.7C", font=F(SANS_B, 15), fill=WHITE)
-    d.text((tx + 56, y + 32), "DEC", font=F(SANS_B, 10), fill=CREAM)
-    tag(d, x + 8, y + h - 26, "EL NINO · STRONGEST SINCE 1950")
+def sc_jobs(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (238, 240, 242))
+    g = y + h - 12
+    d.line([x + 20, g, x + w - 14, g], fill=INK, width=2)
+    _box(d, x + 44, g - 34, x + 76, g, BLUE)
+    d.text((x + 48, g - 47), "165k", font=F(SANS_B, 10), fill=NAVY)
+    d.text((x + 50, g + 2), "OCT", font=F(SANS_B, 8), fill=GREY)
+    for yy in range(g - 22, g, 6):
+        d.line([x + 104, yy, x + 136, yy], fill=(196, 116, 28), width=3)
+    _box(d, x + 104, g - 24, x + 136, g, None, outline=(196, 116, 28), width=2)
+    d.text((x + 102, g - 38), "~90k?", font=F(SANS_B, 10), fill=(196, 116, 28))
+    d.text((x + 110, g + 2), "NOV", font=F(SANS_B, 8), fill=GREY)
+    d.text((x + w - 76, y + 6), "181k", font=F(SERIF_B, 19), fill=RED)
+    d.text((x + w - 76, y + 28), "claims: 1969 low", font=F(SANS_B, 8), fill=NAVY)
 
 
-def sc_train(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (206, 226, 238))
-    g = y + h - 24
-    hx, hw, hh = x + w - 118, 96, 42
-    _box(d, hx, g - hh, hx + hw, g, (196, 60, 48))
-    d.polygon([(hx - 10, g - hh), (hx + hw + 10, g - hh), (hx + hw - 16, g - hh - 16), (hx + 16, g - hh - 16)], fill=(150, 40, 36))
-    for i in range(4):
-        _box(d, hx + 10 + i * 22, g - hh + 10, hx + 19 + i * 22, g - 6, (246, 220, 150))
-    _flag(d, x + 16, y + 10, 16, [(206, 32, 40)])
-    _disc(d, x + 23, y + 16, 3, 3, (250, 210, 60))
-    ty = g + 4
-    _box(d, x + 12, ty, x + w - 12, ty + 16, (38, 92, 62))
-    _box(d, x + 12, ty + 6, x + w - 12, ty + 9, GOLD)
+def sc_gonzalez(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (196, 222, 238))
+    px, py = x + 40, y + 12
+    d.polygon([(px, py + 12), (px + 110, py), (px + 136, py + 8), (px + 110, py + 16), (px + 36, py + 18)], fill=WHITE, outline=INK)
+    d.polygon([(px + 38, py + 16), (px + 62, py + 34), (px + 78, py + 16)], fill=BLUE)
+    d.polygon([(px, py + 12), (px - 12, py - 4), (px + 8, py + 2)], fill=(206, 32, 40))
+    for i in range(5):
+        _disc(d, px + 72 + i * 13, py + 8, 3, 3, (120, 160, 200))
+    g = y + h - 10
+    _box(d, x, g - 6, x + w, y + h, (110, 140, 100))
+    _flag(d, x + w - 52, g - 34, 20, [(250, 210, 60), (30, 80, 160), (206, 32, 40)])
     for i in range(6):
-        _box(d, x + 22 + i * 34, ty + 3, x + 40 + i * 34, ty + 12, (220, 232, 240))
-
-
-def sc_hormuz(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (188, 216, 236))
-    _box(d, x, y + h - 22, x + w, y + h, (38, 92, 140))
-    d.polygon([(x + 18, y + h - 30), (x + w - 34, y + h - 30), (x + w - 48, y + h - 18), (x + 30, y + h - 18)], fill=(52, 58, 66))
-    for i in range(4):
-        _flame(d, x + 57 + i * 34, y + h - 28, 16, 9)
-    _box(d, x + w - 62, y + h - 44, x + w - 34, y + h - 30, WHITE)
-    _box(d, x + w - 46, y + h - 52, x + w - 34, y + h - 44, (206, 32, 40))
-    mx, my = x + w - 22, y + h - 12
-    _disc(d, mx, my, 6, 6, INK)
-    d.line([mx - 9, my, mx + 9, my], fill=INK, width=2)
-    d.line([mx, my - 9, mx, my + 9], fill=INK, width=2)
+        _disc(d, x + 24 + i * 24, g - 8, 4, 4, (70, 56, 44))
 
 
 def sc_gaza(d, x, y, w, h):
@@ -254,36 +311,6 @@ def sc_gaza(d, x, y, w, h):
         d.arc([x + 10 + i * 56, y + h - 14, x + 40 + i * 56, y + h - 2], start=180, end=360, fill=(180, 210, 235), width=2)
 
 
-def sc_india(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (232, 226, 206))
-    g = y + h - 10
-    hx, hw = x + 52, 140
-    _box(d, hx, g - 30, hx + hw, g, (222, 210, 182))
-    d.pieslice([hx + hw // 2 - 24, g - 52, hx + hw // 2 + 24, g - 24], start=180, end=360, fill=(170, 120, 70))
-    for i in range(6):
-        _box(d, hx + 12 + i * 22, g - 24, hx + 19 + i * 22, g - 4, (150, 130, 100))
-    _flag(d, hx + hw + 8, g - 48, 18, [(240, 130, 40), WHITE, (22, 128, 74)])
-    _disc(d, hx + hw + 23, g - 39, 3, 3, None, outline=BLUE, width=1)
-    bx, by = x + 14, y + 10
-    _box(d, bx, by, bx + 30, by + 30, WHITE, outline=NAVY, width=2)
-    d.line([bx + 6, by + 16, bx + 12, by + 23], fill=GREEN, width=3)
-    d.line([bx + 12, by + 23, bx + 24, by + 7], fill=GREEN, width=3)
-
-
-def sc_clipper(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (10, 16, 36))
-    ex, ey = x + 48, y + h - 27
-    _disc(d, ex, ey, 24, 24, (50, 110, 190))
-    _disc(d, ex - 5, ey - 1, 8, 7, (70, 160, 90))
-    d.arc([x + 8, y + 4, x + w - 6, y + h - 6], start=200, end=340, fill=GOLD, width=2)
-    sx, sy = x + w - 52, y + 20
-    _box(d, sx - 11, sy - 4, sx + 11, sy + 4, WHITE)
-    _box(d, sx - 36, sy - 3, sx - 13, sy + 3, BLUE)
-    _box(d, sx + 13, sy - 3, sx + 36, sy + 3, BLUE)
-    _disc(d, sx, sy - 6, 5, 5, GOLD)
-    d.text((x + w - 78, y + h - 18), "2030", font=F(SANS_B, 11), fill=GOLD)
-
-
 def sc_chess(d, x, y, w, h):
     _box(d, x, y, x + w, y + h, (238, 232, 214))
     bx, by, sq = x + 62, y + 8, 13
@@ -301,19 +328,31 @@ def sc_chess(d, x, y, w, h):
     d.line([wx + 6, ky + 2, wx + 14, ky + 2], fill=INK, width=2)
 
 
-def sc_sudan(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (232, 214, 178))
-    g = y + h - 12
-    _box(d, x, g, x + w, y + h, (190, 150, 96))
-    _box(d, x + 66, g - 26, x + 176, g - 18, (120, 90, 52))
-    for cx in [x + 74, x + 104, x + 134]:
-        _box(d, cx, g - 18, cx + 8, g, (90, 66, 38))
-        _disc(d, cx + 4, g - 26, 6, 6, (70, 56, 44))
-    tx = x + 196
-    d.line([tx, g, tx + 20, g - 14], fill=(90, 66, 38), width=3)
-    d.line([tx + 20, g - 14, tx + 20, g - 26], fill=(90, 66, 38), width=3)
-    d.line([tx, g, tx + 20, g - 2], fill=(90, 66, 38), width=3)
-    _flag(d, x + w - 44, y + 8, 21, [(22, 128, 74), WHITE, INK], canton=(206, 32, 40))
+def sc_bitcoin(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (250, 246, 235))
+    cx, cy = x + 52, y + h // 2
+    _disc(d, cx, cy, 24, 24, (247, 147, 26), outline=(200, 110, 10), width=2)
+    d.text((cx - 8, cy - 13), "B", font=F(SERIF_B, 24), fill=WHITE)
+    pts = [(x + 96, y + 12), (x + 136, y + 22), (x + 168, y + 18), (x + 204, y + 42), (x + w - 18, y + h - 14)]
+    d.line(pts, fill=RED, width=4)
+    d.polygon([(x + w - 18, y + h - 14), (x + w - 34, y + h - 16), (x + w - 24, y + h - 28)], fill=RED)
+    d.line([x + 92, y + h - 10, x + w - 12, y + h - 10], fill=INK, width=2)
+
+
+def sc_keonhee(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (232, 226, 206))
+    g = y + h - 10
+    hx, hw = x + 14, 112
+    d.polygon([(hx - 8, g - 36), (hx + hw + 8, g - 36), (hx + hw // 2, g - 54)], fill=(150, 130, 100))
+    _box(d, hx, g - 36, hx + hw, g - 30, (222, 210, 182))
+    for i in range(5):
+        _box(d, hx + 12 + i * 24, g - 28, hx + 20 + i * 24, g - 4, (170, 150, 115))
+    _box(d, hx - 6, g - 4, hx + hw + 6, g, (150, 130, 100))
+    gx, gy = x + w - 88, y + 8
+    d.polygon([(gx + 10, gy + 16), (gx + 34, gy + 16), (gx + 40, gy + 40), (gx + 4, gy + 40)], fill=(206, 32, 40))
+    d.arc([gx + 12, gy + 2, gx + 32, gy + 20], start=180, end=360, fill=INK, width=3)
+    d.line([x + w - 26, y + 8, x + w - 46, y + 26], fill=(90, 66, 38), width=5)
+    _box(d, x + w - 52, y + 24, x + w - 36, y + 32, (90, 66, 38))
 
 
 def sc_rbi(d, x, y, w, h):
@@ -330,72 +369,62 @@ def sc_rbi(d, x, y, w, h):
     d.text((x + 24, y + 19), "Rs", font=F(SANS_B, 13), fill=(90, 66, 20))
 
 
-def sc_jobs(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (238, 240, 242))
-    g = y + h - 12
-    d.line([x + 24, g, x + w - 16, g], fill=INK, width=2)
-    _box(d, x + 52, g - 42, x + 84, g, BLUE)
-    d.text((x + 56, g - 56), "165k", font=F(SANS_B, 10), fill=NAVY)
-    d.text((x + 58, g + 2), "OCT", font=F(SANS_B, 8), fill=GREY)
-    for yy in range(g - 24, g, 6):
-        d.line([x + 118, yy, x + 150, yy], fill=(196, 116, 28), width=3)
-    _box(d, x + 118, g - 26, x + 150, g, None, outline=(196, 116, 28), width=2)
-    d.text((x + 116, g - 40), "~90k?", font=F(SANS_B, 10), fill=(196, 116, 28))
-    d.text((x + 124, g + 2), "NOV", font=F(SANS_B, 8), fill=GREY)
-    d.text((x + w - 74, y + 8), "4.1%", font=F(SERIF_B, 20), fill=RED)
+def sc_sydney(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (250, 230, 190))
+    _disc(d, x + 44, y + 26, 20, 20, (247, 147, 26))
+    for a in range(8):
+        import math
+        d.line([x + 44 + 24 * math.cos(a * math.pi / 4), y + 26 + 24 * math.sin(a * math.pi / 4),
+                x + 44 + 31 * math.cos(a * math.pi / 4), y + 26 + 31 * math.sin(a * math.pi / 4)], fill=(247, 147, 26), width=3)
+    d.arc([x + 70, y + 18, x + 190, y + h + 30], start=180, end=360, fill=(90, 90, 100), width=4)
+    d.line([x + 70, y + h - 18, x + 190, y + h - 18], fill=(90, 90, 100), width=3)
+    for i in range(5):
+        d.line([x + 86 + i * 22, y + 30 + (6 if i in (0, 4) else 0), x + 86 + i * 22, y + h - 18], fill=(90, 90, 100), width=2)
+    tx = x + w - 44
+    d.rounded_rectangle([tx, y + 8, tx + 20, y + h - 22], radius=9, outline=INK, width=2)
+    _box(d, tx + 5, y + 14, tx + 15, y + h - 26, (226, 60, 50))
+    _disc(d, tx + 10, y + h - 14, 13, 13, (226, 60, 50), outline=INK, width=2)
+    d.text((tx - 34, y + 10), "41C", font=F(SANS_B, 12), fill=RED)
 
 
-def sc_nepal(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (170, 190, 210))
-    _box(d, x, y + h - 20, x + w, y + h, (70, 110, 150))
-    for hx in [x + 26, x + 104, x + 182]:
-        _box(d, hx, y + h - 38, hx + 56, y + h - 14, (222, 210, 182))
-        d.polygon([(hx - 6, y + h - 38), (hx + 62, y + h - 38), (hx + 28, y + h - 54)], fill=(150, 80, 50))
-        _box(d, hx + 22, y + h - 30, hx + 34, y + h - 16, (90, 70, 50))
-    for i in range(4):
-        d.arc([x + 12 + i * 58, y + h - 18, x + 44 + i * 58, y + h - 6], start=180, end=360, fill=(180, 210, 235), width=2)
-    d.polygon([(x + 8, y + 22), (x + 40, y + 4), (x + 72, y + 22)], fill=(150, 160, 175))
-
-
-def sc_nobel(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (226, 232, 238))
-    cx, cy = x + 78, y + 30
-    d.polygon([(cx - 14, cy - 26), (cx - 2, cy - 6), (cx + 10, cy - 26), (cx + 22, cy - 26), (cx + 8, cy - 2), (cx - 4, cy - 2)], fill=(36, 72, 150))
-    _disc(d, cx, cy + 14, 18, 18, GOLD, outline=(160, 130, 40), width=2)
-    d.text((cx - 6, cy + 6), "N", font=F(SERIF_B, 16), fill=(90, 66, 20))
-    tx, ty = x + 160, y + 16
-    _box(d, tx, ty, tx + 34, ty + 8, (120, 90, 52))
-    _box(d, tx, ty + 8, tx + 6, ty + 34, (120, 90, 52))
-    _box(d, tx + 28, ty + 8, tx + 34, ty + 34, (120, 90, 52))
-    _box(d, tx - 4, ty + 34, tx + 38, ty + 40, (150, 122, 84))
-    d.line([tx + 2, ty + 40, tx + 2, ty + 52], fill=(120, 90, 52), width=3)
-    d.line([tx + 32, ty + 40, tx + 32, ty + 52], fill=(120, 90, 52), width=3)
-    d.line([x + 130, y + 10, x + 150, y + 26], fill=RED, width=3)
-    d.line([x + 150, y + 10, x + 130, y + 26], fill=RED, width=3)
-
-
-def sc_hasina(d, x, y, w, h):
-    _box(d, x, y, x + w, y + h, (196, 222, 238))
-    px, py = x + 66, y + 24
-    d.polygon([(px, py + 10), (px + 84, py), (px + 104, py + 6), (px + 84, py + 12), (px + 30, py + 14)], fill=WHITE, outline=INK)
-    d.polygon([(px + 30, py + 12), (px + 48, py + 26), (px + 60, py + 12)], fill=BLUE)
-    d.polygon([(px, py + 10), (px - 10, py - 4), (px + 6, py + 2)], fill=(22, 128, 74))
-    for i in range(4):
-        _disc(d, px + 55 + i * 12, py + 6, 3, 3, (120, 160, 200))
+def sc_darfur(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (232, 214, 178))
     g = y + h - 10
-    _box(d, x, g, x + w, y + h, (120, 150, 110))
-    _flag(d, x + w - 56, g - 36, 20, [(22, 128, 74)])
-    _disc(d, x + w - 39, g - 26, 6, 5, (206, 32, 40))
-    _box(d, x + 14, y + 40, x + 72, y + 58, WHITE, outline=RED, width=2)
-    d.text((x + 22, y + 44), "16 DEC", font=F(SANS_B, 10), fill=RED)
+    _box(d, x, g, x + w, y + h, (190, 150, 96))
+    hx, hw = x + 62, 120
+    _box(d, hx, g - 30, hx + hw, g, (240, 236, 220))
+    d.polygon([(hx - 8, g - 30), (hx + hw + 8, g - 30), (hx + hw // 2, g - 48)], fill=(150, 80, 50))
+    _disc(d, hx + 62, g - 38, 14, 6, (40, 36, 30))
+    _box(d, hx + 16, g - 22, hx + 30, g - 4, (120, 100, 70))
+    _box(d, hx + 84, g - 22, hx + 98, g - 4, (120, 100, 70))
+    dx, dy = x + 52, y + 14
+    _disc(d, dx, dy, 7, 4, INK)
+    d.line([dx - 18, dy - 6, dx + 18, dy + 6], fill=INK, width=3)
+    d.line([dx - 18, dy + 6, dx + 18, dy - 6], fill=INK, width=3)
+    d.line([dx + 10, dy + 6, hx + 52, g - 40], fill=(230, 90, 70), width=2)
+    _flag(d, x + w - 46, y + 8, 20, [(30, 100, 180)])
+    d.text((x + w - 42, y + 12), "UN", font=F(SANS_B, 9), fill=WHITE)
+
+
+def sc_elnino(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (14, 26, 54))
+    cx, cy = x + 92, y + h // 2 + 2
+    for r, col in [(48, (180, 40, 40)), (37, (226, 90, 40)), (26, (240, 140, 40)), (15, (250, 200, 80))]:
+        _disc(d, cx, cy, r, r * 2 // 3, col)
+    d.text((cx - 26, cy - 8), "PACIFIC", font=F(SANS_B, 10), fill=WHITE)
+    tx = x + w - 78
+    d.rounded_rectangle([tx, y + 8, tx + 22, y + h - 24], radius=10, outline=WHITE, width=2)
+    _box(d, tx + 5, y + 14, tx + 17, y + h - 28, (226, 60, 50))
+    _disc(d, tx + 11, y + h - 15, 15, 15, (226, 60, 50), outline=WHITE, width=2)
+    d.text((tx + 26, y + 12), "+3.7C", font=F(SANS_B, 12), fill=WHITE)
 
 
 SCENES = {
-    "mall": sc_mall, "senate": sc_senate, "elnino": sc_elnino,
-    "train": sc_train, "hormuz": sc_hormuz, "gaza": sc_gaza,
-    "india": sc_india, "clipper": sc_clipper, "chess": sc_chess,
-    "sudan": sc_sudan, "rbi": sc_rbi, "jobs": sc_jobs,
-    "nepal": sc_nepal, "nobel": sc_nobel, "hasina": sc_hasina,
+    "mall": sc_mall, "hormuz": sc_hormuz, "kim": sc_kim,
+    "senate": sc_senate, "italy": sc_italy, "jobs": sc_jobs,
+    "gonzalez": sc_gonzalez, "gaza": sc_gaza, "chess": sc_chess,
+    "bitcoin": sc_bitcoin, "keonhee": sc_keonhee, "rbi": sc_rbi,
+    "sydney": sc_sydney, "darfur": sc_darfur, "elnino": sc_elnino,
 }
 
 
@@ -424,31 +453,27 @@ def draw_map(d, x, y, w, h):
         label = str(num)
         tw = d.textlength(label, font=F(SANS_B, 8))
         d.text((px - tw / 2, py - 5), label, font=F(SANS_B, 8), fill=WHITE)
-    d.text((x + 8, y + h - 16), "3 is global (no pin); 7 flew by Earth Thu night.",
+    d.text((x + 8, y + h - 16), "10 is a market; 15 is global (no pins).",
            font=F(SANS_I, 8), fill=GREY)
 
 
 # -------------------------------------------------------------- page
 def hero(d, x, y, w, hgt, p):
-    SCENES[p["scene"]](d, x, y, w, 150)
+    SCENES[p["scene"]](d, x, y, w, 160)
     pin_number(d, x + 7, y + 7, p["num"])
-    badge(d, x + w - 7, y + 143, p["badge"], big=True)
-    _box(d, x, y, x + w, y + 150, None, outline=INK)
-    yy = y + 155
+    badge(d, x + w - 7, y + 153, p["badge"], big=True)
+    _box(d, x, y, x + w, y + 160, None, outline=INK)
+    yy = y + 165
     d.text((x, yy), p["kicker"], font=F(SANS_B, 11), fill=RED)
     yy += 15
     head = fit_lines(d, p["headline"], F(SERIF_B, 20), w, 2, f"hero{p['num']} head")
     yy = put_lines(d, head, x, yy, F(SERIF_B, 20), INK, 22) + 3
-    body = fit_lines(d, p["body"], F(SANS, 11), w, 3, f"hero{p['num']} body")
+    body = fit_lines(d, p["body"], F(SANS, 11), w, 2, f"hero{p['num']} body")
     yy = put_lines(d, body, x, yy, F(SANS, 11), INK, 13) + 3
-    why = fit_lines(d, "WHY IT MATTERS  " + p["why"], F(SANS, 10), w, 2, f"hero{p['num']} why")
-    for i, ln in enumerate(why):
-        if i == 0:
-            d.text((x, yy), "WHY IT MATTERS", font=F(SANS_B, 10), fill=RED)
-            rest = ln[len("WHY IT MATTERS"):].strip()
-            d.text((x + d.textlength("WHY IT MATTERS  ", font=F(SANS_B, 10)), yy), rest, font=F(SANS, 10), fill=INK)
-        else:
-            d.text((x, yy + i * 13), ln, font=F(SANS, 10), fill=INK)
+    d.text((x, yy), "WHY IT MATTERS", font=F(SANS_B, 10), fill=RED)
+    wx = x + d.textlength("WHY IT MATTERS  ", font=F(SANS_B, 10))
+    why = fit_lines(d, p["why"], F(SANS, 10), x + w - wx, 1, f"hero{p['num']} why")
+    d.text((wx, yy), why[0], font=F(SANS, 10), fill=INK)
     fy = y + hgt - 14
     d.text((x, fy), p["source"], font=F(SANS, 9), fill=GREY)
     cw = int(d.textlength(p["chip"], font=F(SANS_B, 9))) + 12
@@ -464,10 +489,10 @@ def card(d, x, y, w, hgt, p):
     kick = fit_lines(d, p["kicker"], F(SANS_B, 8), w, 1, f"card{p['num']} kick")
     yy = put_lines(d, kick, x, yy, F(SANS_B, 8), RED, 10) + 1
     head = fit_lines(d, p["headline"], F(SERIF_B, 13), w, 2, f"card{p['num']} head")
-    yy = put_lines(d, head, x, yy, F(SERIF_B, 13), INK, 14) + 2
+    yy = put_lines(d, head, x, yy, F(SERIF_B, 13), INK, 13) + 2
     body = fit_lines(d, p["body"], F(SANS, 10), w, 2, f"card{p['num']} body")
     put_lines(d, body, x, yy, F(SANS, 10), INK, 10)
-    fy = y + hgt - 14
+    fy = y + hgt - 12
     src = fit_lines(d, p["source"], F(SANS, 8), w - 80, 1, f"card{p['num']} src")
     d.text((x, fy + 1), src[0], font=F(SANS, 8), fill=GREY)
     cw = int(d.textlength(p["chip"], font=F(SANS_B, 9))) + 12
@@ -479,15 +504,33 @@ def main(out):
     d = ImageDraw.Draw(img)
     _box(d, 4, 4, PAGE_W - 5, PAGE_H - 5, None, outline=INK)
 
-    _box(d, 8, 8, 1016, 82, NAVY)
-    d.text((18, 12), "THE WORLD ON FRIDAY", font=F(SANS_B, 12), fill=GOLD)
-    meta1 = "15 DRAWN · 18 MORE · 12 REGIONS"
+    _box(d, 8, 8, 1016, 94, NAVY)
+    d.text((18, 12), "THE WORLD IN ONE DAY", font=F(SANS_B, 12), fill=GOLD)
+    meta1 = "31 SOURCED STORIES · 15 DRAWN · 12 REGIONS"
     meta2 = "SOURCES ON EVERY STORY · TIMES UTC"
     d.text((1016 - 10 - d.textlength(meta1, font=F(SANS_B, 10)), 12), meta1, font=F(SANS_B, 10), fill=WHITE)
     d.text((1016 - 10 - d.textlength(meta2, font=F(SANS, 9)), 26), meta2, font=F(SANS, 9), fill=CREAM)
     d.text((18, 26), "Friday 4 December 2026", font=F(SERIF_B, 42), fill=WHITE)
+    dl = fit_lines(d, DECK, F(SANS_B, 12), 990, 1, "deck")
+    d.text((18, 76), dl[0], font=F(SANS_B, 12), fill=GOLD)
 
-    hy, hh = 88, 290
+    by = 98
+    _box(d, 8, by, 1016, by + 54, NAVY)
+    d.text((16, by + 8), "FRIDAY", font=F(SANS_B, 12), fill=GOLD)
+    d.text((16, by + 24), "IN NUMBERS", font=F(SANS_B, 12), fill=WHITE)
+    cell = (1016 - 118) / 6
+    for i, (num, label) in enumerate(NUMBERS):
+        cx = 118 + i * cell
+        size = 28 if len(num) <= 5 else 23
+        nw = d.textlength(num, font=F(SERIF_B, size))
+        d.text((cx + (cell - nw) / 2, by + 3), num, font=F(SERIF_B, size), fill=WHITE)
+        lw = d.textlength(label, font=F(SANS, 8))
+        d.text((cx + (cell - lw) / 2, by + 39), label, font=F(SANS, 8), fill=CREAM)
+        if i:
+            d.line([cx, by + 6, cx, by + 48], fill=(70, 90, 130), width=1)
+    by += 58
+
+    hy, hh = by, 288
     for i, p in enumerate(HEROES):
         hero(d, 8 + i * 338, hy, 328, hh, p)
     d.line([8, hy + hh + 4, 1016, hy + hh + 4], fill=INK, width=1)
@@ -500,33 +543,14 @@ def main(out):
             card(d, 8 + c * 253, cy + r * (ch + 5), 245, ch, p)
     by = cy + 3 * ch + 10
 
-    _box(d, 8, by, 1016, by + 20, NAVY)
-    tl = fit_lines(d, TONIGHT, F(SANS, 9), 990, 1, "tonight")
-    put_lines(d, tl, 16, by + 5, F(SANS, 9), WHITE, 11)
-    by += 26
-
-    _box(d, 8, by, 1016, by + 50, NAVY)
-    d.text((16, by + 6), "FRIDAY", font=F(SANS_B, 12), fill=GOLD)
-    d.text((16, by + 22), "IN NUMBERS", font=F(SANS_B, 12), fill=WHITE)
-    cell = (1016 - 118) / 6
-    for i, (num, label) in enumerate(NUMBERS):
-        cx = 118 + i * cell
-        nw = d.textlength(num, font=F(SERIF_B, 28))
-        d.text((cx + (cell - nw) / 2, by + 2), num, font=F(SERIF_B, 28), fill=WHITE)
-        lw = d.textlength(label, font=F(SANS, 8))
-        d.text((cx + (cell - lw) / 2, by + 35), label, font=F(SANS, 8), fill=CREAM)
-        if i:
-            d.line([cx, by + 6, cx, by + 44], fill=(70, 90, 130), width=1)
-    by += 56
-
-    draw_map(d, 8, by, 300, 94)
+    draw_map(d, 8, by, 300, 88)
     ax = 318
-    d.text((ax, by), "ALSO ON FRIDAY — STORIES 16–33", font=F(SANS_B, 11), fill=INK)
+    d.text((ax, by), "ALSO ON FRIDAY — STORIES 16–31", font=F(SANS_B, 11), fill=INK)
     d.text((1016 - d.textlength("every item names its source", font=F(SANS_I, 9)), by + 2),
            "every item names its source", font=F(SANS_I, 9), fill=GREY)
     d.line([ax, by + 16, 1016, by + 16], fill=RED, width=1)
     colw = 344
-    per_col = 9
+    per_col = 8
     for ci in range(2):
         cx = ax + ci * (colw + 10)
         for ri in range(per_col):
@@ -534,22 +558,22 @@ def main(out):
             if idx >= len(ALSO):
                 break
             num, text, src = ALSO[idx]
-            yy = by + 19 + ri * 10
+            yy = by + 20 + ri * 10
             d.text((cx, yy), str(num), font=F(SANS_B, 8), fill=RED)
             full = f"{text} ({src})"
             lines = fit_lines(d, full, F(SANS, 8), colw - 24, 1, f"also{num}")
             d.text((cx + 24, yy), lines[0], font=F(SANS, 8), fill=INK)
 
-    fy = by + 98
-    assert fy + 20 <= 1018, f"page overflow fy={fy}"
-    _box(d, 8, fy, 1016, fy + 20, (250, 240, 238), outline=RED)
-    _box(d, 8, fy, 84, fy + 20, RED)
-    d.text((16, fy + 1), "DATE", font=F(SANS_B, 9), fill=WHITE)
-    d.text((16, fy + 10), "CHECK", font=F(SANS_B, 9), fill=WHITE)
-    dcl = fit_lines(d, DATE_CHECK, F(SANS, 8), 920, 1, "datecheck")
-    put_lines(d, dcl, 92, fy + 1, F(SANS, 8), INK, 10)
-    fl = fit_lines(d, FOOTER, F(SANS, 7), 920, 1, "footer")
-    put_lines(d, fl, 92, fy + 11, F(SANS, 7), GREY, 9)
+    fy = by + 92
+    assert fy + 48 <= 1018, f"page overflow fy={fy}"
+    _box(d, 8, fy, 1016, fy + 48, (250, 240, 238), outline=RED)
+    _box(d, 8, fy, 84, fy + 48, RED)
+    d.text((16, fy + 6), "DATE", font=F(SANS_B, 10), fill=WHITE)
+    d.text((16, fy + 20), "CHECK", font=F(SANS_B, 10), fill=WHITE)
+    dcl = fit_lines(d, DATE_CHECK, F(SANS, 9), 920, 2, "datecheck")
+    put_lines(d, dcl, 92, fy + 4, F(SANS, 9), INK, 11)
+    fl = fit_lines(d, FOOTER, F(SANS, 8), 920, 2, "footer")
+    put_lines(d, fl, 92, fy + 28, F(SANS, 8), GREY, 10)
 
     img.save(out, "PNG")
     print(f"wrote {out}")
