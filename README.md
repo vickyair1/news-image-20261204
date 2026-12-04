@@ -6,29 +6,31 @@
 
 Sum up 4 December's world news in one image — a broadsheet front
 page for Friday 4 December 2026. A deck names the day (Kyiv
-mourns, US jobs shock: -6,000, Papua toll 62, RBI hikes to
-6.00%, Kim home, KOSPI -5%), a navy numbers band carries its six
+mourns, Hormuz mine claim, Kim home, US jobs -6,000, RBI hikes
+to 6.00%, Papua toll 62), a navy numbers band carries its six
 key figures, and three lead stories are told big and in
 pictures: Kyiv mourns 33 killed in three days of strikes, the
-Oasis mall hit; the US sheds 6,000 jobs in a shock November
-print, against +90,000 expected, with the jobless rate at 4.0%;
-Papua's unrest toll rises to 62 dead, police say, with 11,111
-displaced. Twelve more pictured stories follow — India's RBI
-hikes the repo rate 50bp to 6.00% in a surprise move, Tehran
-claims more tankers hit sea mines in Hormuz (unverified), Kim
-Jong Un returns home at dawn after his China state visit, the
-KOSPI plunges 5.01% as AI shares sell off, Woolworths is hacked
-(~14M records) the same day a court rules its prices misled,
-Italy's general strike halts trains and flights, Gonzalez
-returns to Venezuela from exile, a Gaza storm floods 20,000+
-tents, Sindarov leads Gukesh 5–3 with Game 9 under way, ex-NSA
-chief John Bolton faces sentencing, Sydney bakes past 40C under
-a total fire ban, and the strongest El Niño on record peaks at
-+3.7C. A world map pinned to the pictured stories and 16
-further dated stories complete the page: 31 stories, 15 drawn
-scenes, 12 regions, every one sourced and dated to 4 December
-(Thu/Wed items date-noted), with earlier news fenced off in the
-DATE CHECK box.
+Oasis mall hit; Tehran claims more tankers hit sea mines in
+the Strait of Hormuz, unverified; Kim Jong Un returns home at
+dawn after his China state visit. Twelve more pictured stories
+follow — the US sheds 6,000 jobs in a shock November print
+against +90,000 expected, India's RBI hikes the repo rate 50bp
+to 6.00% in a surprise move, Papua's unrest toll rises to 62
+dead with 11,111 displaced, the KOSPI plunges 5.01% as AI
+shares sell off, Woolworths is hacked (~14M records) the same
+day a court rules its prices misled, Italy's general strike
+halts trains and flights, Gonzalez returns to Venezuela from
+exile, a Gaza storm floods 20,000+ tents, Sindarov holds a
+41-move draw to lead Gukesh 5.5-3.5 in the world chess
+championship, ex-NSA chief John
+Bolton is jailed for six months over his classified diary
+notes, Sydney bakes past 40C under a total fire
+ban, and the strongest El Niño on record peaks at +3.7C. A
+world map pinned to the pictured stories and 16 further dated
+stories complete the page: 31 stories, 15 drawn scenes, six
+continents, every one sourced and dated to 4 December (Thu/Wed
+items date-noted), with earlier news fenced off in the DATE
+CHECK box.
 
 Bounty: [Sum up 4 December's world news in one image](https://make.fun/c/news-image-20261204)
 

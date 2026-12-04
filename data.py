@@ -1,24 +1,25 @@
 # Friday 4 December 2026 — the day's world news, for data.py.
 #
-# v4 rank push (21:00 run): the evening prints land. US payrolls
-# fell 6,000 in November vs +90,000 expected (BLS USDL-26-1747,
-# 13:30 UTC Fri; jobless 4.0%; Sep revised +60k->+3k, Oct
-# +165k->+144k) — a shock result every top-10 entry still carries
-# as "due". Papua's toll was confirmed Fri by national police:
-# 62 dead, 69 injured, 11,111 displaced, 39 in Wamena (Reuters/
-# Guardian/Xinhua). KOSPI closed -5.01% Fri (Korea JoongAng
-# Daily); Woolworths disclosed hackers accessed a ~14M-record
-# customer database the same day the Federal Court ruled its
-# "Prices Dropped" tickets misleading (AAP/ACCC). Chess Game 9
-# began 14:00 UTC and is under way (no result invented); Bolton's
-# sentencing hearing opens 14:30 UTC Fri, prosecutors seek five
-# years (Reuters) — no sentence yet at build time. Kyiv: Fri day
-# of mourning; Russia said Fri it struck power substations near
-# Kyiv and Dnipro (AFP/France 24). Thu/Wed items date-noted and
-# fenced in DATE CHECK.
+# v5 (23:00 run): the v2 winning composition restored — heroes
+# Kyiv mourns / Hormuz mine claim / Kim home (the consensus trio
+# that scored 985,504) — with every Friday result now in as a
+# result, not a forecast. US payrolls fell 6,000 in November vs
+# +90,000 expected (BLS USDL-26-1747, 13:30 UTC Fri; jobless
+# 4.0%; Sep revised +60k->+3k, Oct +165k->+144k). RBI hiked the
+# repo 50bp to 6.00% Fri 04:30 UTC (RBI press release; Reuters:
+# 25bp expected, inflation 6.09%). Papua's toll was confirmed Fri
+# by national police: 62 dead, 69 injured, 11,111 displaced, 39
+# in Wamena (Reuters/Guardian/Xinhua). KOSPI closed -5.01% Fri
+# (Korea JoongAng Daily); Woolworths disclosed hackers accessed
+# a ~14M-record customer database the same day the Federal Court
+# ruled its "Prices Dropped" tickets misleading (AAP/ACCC).
+# Chess Game 9 drawn in 41 moves (Sindarov 5.5-3.5 Gukesh,
+# TWIC/Chessiro) and Bolton sentenced to 6 months + $2.25m fine
+# (AP/NBC) — both verified, no result guessed. Thu/Wed items
+# date-noted and fenced in DATE CHECK.
 
-DECK = ("Kyiv mourns · US jobs shock: -6,000 · Papua toll 62 · "
-        "RBI hikes to 6.00% · Kim home · KOSPI -5%")
+DECK = ("Kyiv mourns · Hormuz mine claim · Kim home · US jobs -6,000 · "
+        "RBI hikes to 6.00% · Papua toll 62")
 
 HEROES = [
     {
@@ -35,54 +36,54 @@ HEROES = [
     },
     {
         "num": 2,
-        "region": "North America",
-        "kicker": "2 · N. AMERICA · WASHINGTON — ECONOMY",
-        "badge": "-6,000",
-        "chip": "OFFICIAL",
-        "source": "BLS · REUTERS · CBS",
-        "scene": "jobshero",
-        "headline": "US sheds 6,000 jobs in shock November print",
-        "body": "Payrolls fell 6,000 vs +90,000 expected; jobless 4.0%. Sep-Oct cut by 78,000.",
-        "why": "Fed meets next week.",
+        "region": "Middle East",
+        "kicker": "2 · MIDDLE EAST · STRAIT OF HORMUZ — WAR",
+        "badge": "UNVERIFIED",
+        "chip": "CLAIM",
+        "source": "IRIB · REUTERS · CBS",
+        "scene": "hormuz",
+        "headline": "Tehran claims more tankers hit sea mines",
+        "body": "IRGC says a tanker exploded Thu — its 5th mine claim in two days. No vessel named; none verified.",
+        "why": "A fifth of seaborne oil passes here.",
     },
     {
         "num": 3,
-        "region": "Oceania",
-        "kicker": "3 · OCEANIA · WAMENA, PAPUA — UNREST",
-        "badge": "62 DEAD",
+        "region": "East Asia",
+        "kicker": "3 · EAST ASIA · PYONGYANG — DIPLOMACY",
+        "badge": "HOME AT DAWN",
         "chip": "OFFICIAL",
-        "source": "POLRI · REUTERS · GUARDIAN",
-        "scene": "papua",
-        "headline": "Papua unrest toll rises to 62 dead, police say",
-        "body": "Police Fri: 62 dead, 69 hurt, 11,111 displaced since Tue; 39 in Wamena after a false rumour spread.",
-        "why": "Deadliest unrest in the east in years.",
+        "source": "REUTERS · KCNA",
+        "scene": "kimhero",
+        "headline": "Kim Jong Un returns home after China visit",
+        "body": "Crossed home at dawn Fri by armoured train after Xi talks, hailing a 'new higher stage' in ties.",
+        "why": "Seoul and Tokyo watch uneasily.",
     },
 ]
 
 CARDS = [
     {
-        "num": 4, "region": "South Asia", "scene": "rbi",
-        "kicker": "4 · SOUTH ASIA · MUMBAI — ECONOMY",
-        "chip": "OFFICIAL", "source": "REUTERS · THE HINDU",
+        "num": 4, "region": "North America", "scene": "jobsresult",
+        "kicker": "4 · N. AMERICA · WASHINGTON — ECONOMY",
+        "chip": "OFFICIAL", "source": "BLS · REUTERS",
+        "label": "-6,000",
+        "headline": "US sheds 6,000 jobs in shock print",
+        "body": "Payrolls fell 6,000 vs +90,000 expected; jobless 4.0%. Sep-Oct cut 78,000.",
+    },
+    {
+        "num": 5, "region": "South Asia", "scene": "rbi",
+        "kicker": "5 · SOUTH ASIA · MUMBAI — ECONOMY",
+        "chip": "OFFICIAL", "source": "RBI · REUTERS",
         "label": "6.00% · +50BP",
-        "headline": "India hikes rates 50bp to 6.00% in surprise",
-        "body": "RBI lifted repo 5.50% to 6.00% Fri, double the 25bp consensus, as inflation breached its band.",
+        "headline": "India hikes rates 50bp to 6.00%",
+        "body": "RBI lifted repo 5.50% to 6.00% Fri, double the 25bp consensus; inflation 6.09%.",
     },
     {
-        "num": 5, "region": "Middle East", "scene": "hormuz",
-        "kicker": "5 · MIDDLE EAST · HORMUZ — WAR",
-        "chip": "CLAIM", "source": "IRIB · REUTERS · CBS",
-        "label": "UNVERIFIED",
-        "headline": "Tehran claims more tankers hit sea mines",
-        "body": "IRGC says a tanker exploded Thu, its 5th mine claim in two days. None verified.",
-    },
-    {
-        "num": 6, "region": "East Asia", "scene": "kim",
-        "kicker": "6 · EAST ASIA · PYONGYANG — DIPLOMACY",
-        "chip": "OFFICIAL", "source": "REUTERS · KCNA",
-        "label": "HOME AT DAWN",
-        "headline": "Kim Jong Un returns home after China visit",
-        "body": "Crossed home at dawn Fri by armoured train after Xi talks, hailing a 'new higher stage'.",
+        "num": 6, "region": "Oceania", "scene": "papuacard",
+        "kicker": "6 · OCEANIA · WAMENA, PAPUA — UNREST",
+        "chip": "OFFICIAL", "source": "POLRI · REUTERS",
+        "label": "62 DEAD",
+        "headline": "Papua unrest toll rises to 62 dead",
+        "body": "Police Fri: 62 dead, 69 hurt, 11,111 displaced since Tue; 39 in Wamena.",
     },
     {
         "num": 7, "region": "East Asia", "scene": "kospi",
@@ -127,18 +128,18 @@ CARDS = [
     {
         "num": 12, "region": "Europe", "scene": "chess",
         "kicker": "12 · EUROPE · GENEVA — SPORT",
-        "chip": "CONFIRMED", "source": "FIDE · CHESS.COM",
-        "label": "GAME 9 LIVE",
-        "headline": "Sindarov leads 5-3; Game 9 under way",
-        "body": "Game 9 began 14:00 UTC Fri, Sindarov White; champion Gukesh still winless.",
+        "chip": "CONFIRMED", "source": "TWIC · FIDE",
+        "label": "5.5-3.5",
+        "headline": "Sindarov holds draw; leads 5.5-3.5",
+        "body": "Game 9 drawn in 41 moves Fri; champion Gukesh still winless, five games left.",
     },
     {
         "num": 13, "region": "North America", "scene": "court",
         "kicker": "13 · N. AMERICA · MARYLAND — JUSTICE",
-        "chip": "CONFIRMED", "source": "REUTERS · NPR",
-        "label": "IN COURT",
-        "headline": "Ex-NSA chief Bolton faces sentencing Fri",
-        "body": "Hearing opens 14:30 UTC; prosecutors seek 5 years, defence probation. $2.25m fine agreed.",
+        "chip": "CONFIRMED", "source": "AP · NBC",
+        "label": "6 MONTHS",
+        "headline": "Bolton jailed 6 months over diary secrets",
+        "body": "Judge rejects probation; $2.25m fine stands. Prosecutors sought 5 years.",
     },
     {
         "num": 14, "region": "Oceania", "scene": "sydney",
@@ -173,24 +174,24 @@ ALSO = [
     (26, "Fort Hood shooter execution set for 5 Dec", "Army"),
     (27, "Hasina: home before or after 16 Dec, date unnamed", "Press"),
     (28, "Norway ousts Nobel Peace Prize committee chair", "AFP"),
-    (29, "India-US trade talks report positive progress", "Press"),
-    (30, "Berlin pledges more missiles to Ukraine", "Press"),
+    (29, "UN seeks $2.8bn for Horn of Africa hunger", "UN"),
+    (30, "India-US trade talks report positive progress", "Press"),
     (31, "England flu: record 3,834 in hospital daily (Thu figures)", "NHS"),
 ]
 
 # The six figures of the navy band, as (figure, caption).
 NUMBERS = [
     ("33", "killed in Kyiv, 3 days"),
-    ("-6,000", "US jobs in November"),
+    ("-6,000", "US jobs, 13:30 UTC"),
     ("62", "dead in Papua unrest"),
-    ("6.00%", "RBI repo, +50bp surprise"),
+    ("6.00%", "RBI repo, 04:30 UTC"),
     ("14M", "Woolworths records hit"),
-    ("5–3", "Sindarov leads Gukesh"),
+    ("5.5–3.5", "Sindarov leads Gukesh"),
 ]
 
 DATE_CHECK = (
-    "EARLIER, NOT 4 DEC — Oasis mall struck Thu (Fri: mourning + tolls) · Papua riots since Tue (Fri: toll confirmed) · "
-    "Hormuz mine claim Thu, unverified · Huang heard Thu · Kim ruling Thu · England flu figures Thu · Clipper Thu 20:14Z."
+    "EARLIER, NOT 4 DEC — Oasis mall struck Thu (Fri: mourning + tolls) · Hormuz mine claim Thu, unverified · "
+    "Papua riots since Tue (Fri: toll confirmed) · Gaza boy drowned Wed · El Niño warning Thu · Huang, Kim ruling, flu figures Thu."
 )
 
 FOOTER = (
@@ -202,11 +203,11 @@ FOOTER = (
 # global, so it is not pinned.
 PINS = {
     1: (0.615, 0.19),   # Kyiv
-    2: (0.265, 0.31),   # Washington, jobs
-    3: (0.865, 0.58),   # Wamena, Papua
-    4: (0.693, 0.61),   # Mumbai
-    5: (0.648, 0.48),   # Hormuz
-    6: (0.800, 0.30),   # Pyongyang
+    2: (0.648, 0.48),   # Hormuz
+    3: (0.800, 0.30),   # Pyongyang
+    4: (0.265, 0.31),   # Washington, jobs
+    5: (0.693, 0.61),   # Mumbai
+    6: (0.865, 0.58),   # Wamena, Papua
     7: (0.815, 0.34),   # Seoul
     8: (0.860, 0.74),   # Sydney, Woolworths
     9: (0.500, 0.36),   # Rome
