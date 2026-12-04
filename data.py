@@ -1,8 +1,9 @@
 # Friday 4 December 2026 — the day's world news, for data.py.
 #
-# ATM v2: heroes follow the leaderboard consensus (Kyiv mourns,
-# Hormuz mine claim, Kim home from China); Huang, Italy strike and
-# US jobs due lead the cards. Every figure was verified on Fri
+# v3 rank push: RBI's surprise 50bp hike to 6.00% (announced Fri
+# 04:30 UTC, after v2 was built) joins Kyiv mourns and the Hormuz
+# mine claim as hero; Kim home leads the cards. Every figure was
+# verified on Fri
 # 4 Dec 2026 against the named outlet: Kyiv 4+1 dead Thu, 24 Wed,
 # 33 in three days, Fri a day of mourning (AP/Reuters); IRGC mine
 # claim Thu, fifth in two days, no vessel named, unverified by
@@ -19,8 +20,8 @@
 # (Finnhub). Thu/Wed items are date-noted in-card and fenced in
 # DATE CHECK.
 
-DECK = ("Kyiv mourns · Tehran claims Hormuz mine hit · Kim home from China · "
-        "US jobs due · Italy strikes · Huang admits smuggling")
+DECK = ("Kyiv mourns · Tehran claims Hormuz mine hit · RBI hikes to 6.00% · "
+        "Kim home · US jobs due · Italy strikes")
 
 HEROES = [
     {
@@ -49,90 +50,90 @@ HEROES = [
     },
     {
         "num": 3,
-        "region": "East Asia",
-        "kicker": "3 · EAST ASIA · PYONGYANG — DIPLOMACY",
-        "badge": "HOME AT DAWN",
+        "region": "South Asia",
+        "kicker": "3 · SOUTH ASIA · MUMBAI — ECONOMY",
+        "badge": "6.00% · +50BP",
         "chip": "OFFICIAL",
-        "source": "REUTERS · KCNA",
-        "scene": "kim",
-        "headline": "Kim Jong Un returns home after China visit",
-        "body": "Crossed home at dawn Fri by armoured train after Xi talks, hailing a 'new higher stage' in ties.",
-        "why": "Seoul and Tokyo watch uneasily.",
+        "source": "REUTERS · THE HINDU · INDIA TODAY",
+        "scene": "rbihero",
+        "headline": "India hikes rates 50bp to 6.00% in surprise move",
+        "body": "RBI lifted repo 5.50% to 6.00% Fri — double the 25bp consensus — as inflation breached its band.",
+        "why": "Loans cost more across India.",
     },
 ]
 
 CARDS = [
     {
-        "num": 4, "region": "North America", "scene": "senate",
-        "kicker": "4 · N. AMERICA · WASHINGTON — TECH",
+        "num": 4, "region": "East Asia", "scene": "kim",
+        "kicker": "4 · EAST ASIA · PYONGYANG — DIPLOMACY",
+        "chip": "OFFICIAL", "source": "REUTERS · KCNA",
+        "label": "HOME AT DAWN",
+        "headline": "Kim Jong Un returns home after China visit",
+        "body": "Crossed home at dawn Fri by armoured train after Xi talks, hailing a 'new higher stage'.",
+    },
+    {
+        "num": 5, "region": "North America", "scene": "senate",
+        "kicker": "5 · N. AMERICA · WASHINGTON — TECH",
         "chip": "CONFIRMED", "source": "AP · NPR · SENATE",
         "label": "THURSDAY",
         "headline": "Huang admits: Nvidia chips are smuggled",
         "body": "'Regretfully, I do believe' chips are smuggled, he told the Senate Thu.",
     },
     {
-        "num": 5, "region": "Europe", "scene": "italy",
-        "kicker": "5 · EUROPE · ROME — LABOUR",
+        "num": 6, "region": "Europe", "scene": "italy",
+        "kicker": "6 · EUROPE · ROME — LABOUR",
         "chip": "CONFIRMED", "source": "MIT · REUTERS",
         "label": "24-HR STRIKE",
         "headline": "General strike halts trains, flights in Italy",
         "body": "Fri walkout: rail out 21:00 Thu-21:00 Fri; flights only in protected windows.",
     },
     {
-        "num": 6, "region": "North America", "scene": "jobs",
-        "kicker": "6 · N. AMERICA · WASHINGTON — ECONOMY",
+        "num": 7, "region": "North America", "scene": "jobs",
+        "kicker": "7 · N. AMERICA · WASHINGTON — ECONOMY",
         "chip": "FORECAST", "source": "BLS · AP · FACTSET",
         "label": "13:30 UTC",
         "headline": "US jobs due today; claims at 1969 low",
         "body": "~90k payrolls expected, 4.1% jobless; claims fell to 181,000 Thu, lowest since 1969.",
     },
     {
-        "num": 7, "region": "Latin America", "scene": "gonzalez",
-        "kicker": "7 · LATIN AMERICA · CARACAS — POLITICS",
+        "num": 8, "region": "Latin America", "scene": "gonzalez",
+        "kicker": "8 · LATIN AMERICA · CARACAS — POLITICS",
         "chip": "CONFIRMED", "source": "REUTERS · AP",
         "label": "817 DAYS",
         "headline": "Gonzalez returns to Venezuela from exile",
         "body": "Flew home Thu night after 2+ years in Spain; Machado's pilgrimage follows Sat.",
     },
     {
-        "num": 8, "region": "Middle East", "scene": "gaza",
-        "kicker": "8 · MIDDLE EAST · GAZA — HUMANITARIAN",
+        "num": 9, "region": "Middle East", "scene": "gaza",
+        "kicker": "9 · MIDDLE EAST · GAZA — HUMANITARIAN",
         "chip": "REPORTED", "source": "REUTERS · CIVIL DEFENCE",
         "label": "20,000+ TENTS",
         "headline": "Storm drowns boy, 5; 20,000+ tents flooded",
         "body": "Samir, 5, drowned Wed in a rain pond; 4,902 families hit, buried Thu.",
     },
     {
-        "num": 9, "region": "Europe", "scene": "chess",
-        "kicker": "9 · EUROPE · GENEVA — SPORT",
+        "num": 10, "region": "Europe", "scene": "chess",
+        "kicker": "10 · EUROPE · GENEVA — SPORT",
         "chip": "CONFIRMED", "source": "FIDE · CHESS.COM",
         "label": "5–3",
         "headline": "Sindarov leads 5-3; Game 9 today",
         "body": "Game 8 drawn in 41 moves Thu; champion Gukesh still winless. 14:00 UTC.",
     },
     {
-        "num": 10, "region": "Markets", "scene": "bitcoin",
-        "kicker": "10 · MARKETS · CRYPTO",
+        "num": 11, "region": "Markets", "scene": "bitcoin",
+        "kicker": "11 · MARKETS · CRYPTO",
         "chip": "REPORTED", "source": "FINNHUB · CNBC",
         "label": "-10.6%",
         "headline": "Bitcoin sinks to $52,872, down 10.6%",
         "body": "Fri 00:07 UTC snapshot near a two-year low as the sell-off deepens.",
     },
     {
-        "num": 11, "region": "East Asia", "scene": "keonhee",
-        "kicker": "11 · EAST ASIA · SEOUL — JUSTICE",
+        "num": 12, "region": "East Asia", "scene": "keonhee",
+        "kicker": "12 · EAST ASIA · SEOUL — JUSTICE",
         "chip": "CONFIRMED", "source": "REUTERS · AP",
         "label": "5 YEARS",
         "headline": "Ex-first lady Kim's 5-year term upheld",
         "body": "Supreme Court Thu upheld 5 years for luxury gifts; 9 years in total now.",
-    },
-    {
-        "num": 12, "region": "South Asia", "scene": "rbi",
-        "kicker": "12 · SOUTH ASIA · MUMBAI — ECONOMY",
-        "chip": "FORECAST", "source": "REUTERS POLL",
-        "label": "04:30 UTC",
-        "headline": "RBI decides today: hike 25 or 50bp?",
-        "body": "Repo 5.50%, inflation 6.09% breached ceiling. Verdict 04:30 UTC Fri.",
     },
     {
         "num": 13, "region": "Oceania", "scene": "sydney",
@@ -175,15 +176,15 @@ ALSO = [
     (26, "India-US trade talks report positive progress", "Press"),
     (27, "Berlin pledges more missiles to Ukraine", "Press"),
     (28, "UN seeks $2.8bn for Horn of Africa hunger", "UN"),
-    (29, "Bad Bunny tops Spotify 2026, ~20bn streams", "Spotify"),
-    (30, "Japanese robot solves Rubik's Cube in 0.0810s", "Press"),
+    (29, "Bolton faces sentencing Fri; prosecutors seek 5 years", "AFP"),
+    (30, "England flu: record 3,834 in hospital daily (Thu figures)", "NHS"),
     (31, "Denmark to sign nuclear deterrence pact with France", "Press"),
 ]
 
 # The six figures of the navy band, as (figure, caption).
 NUMBERS = [
     ("33", "killed in Kyiv, 3 days"),
-    ("150+", "ships attacked this year, UN"),
+    ("6.00%", "RBI repo, +50bp surprise"),
     ("13:30 UTC", "US jobs report due"),
     ("$52,872", "Bitcoin, Fri 00:07 UTC"),
     ("40-41C", "western Sydney peak"),
@@ -192,7 +193,7 @@ NUMBERS = [
 
 DATE_CHECK = (
     "EARLIER, NOT 4 DEC — Oasis mall struck Thu (Fri: mourning + tolls) · Hormuz mine claim Thu, unverified · "
-    "Huang heard Thu · Kim Keon Hee ruling Thu · Rajya Sabha vote Thu · Clipper flew Thu 20:14Z · Eurozone 3.7% was Tue."
+    "Huang heard Thu · Kim Keon Hee ruling Thu · England flu figures Thu · Clipper flew Thu 20:14Z · Eurozone 3.7% was Tue."
 )
 
 FOOTER = (
@@ -205,15 +206,15 @@ FOOTER = (
 PINS = {
     1: (0.615, 0.19),   # Kyiv
     2: (0.648, 0.48),   # Hormuz
-    3: (0.800, 0.30),   # Pyongyang
-    4: (0.265, 0.31),   # Washington
-    5: (0.500, 0.36),   # Rome
-    6: (0.215, 0.39),   # Washington, jobs
-    7: (0.240, 0.56),   # Caracas
-    8: (0.543, 0.45),   # Gaza
-    9: (0.455, 0.20),   # Geneva
-    11: (0.815, 0.34),  # Seoul
-    12: (0.693, 0.61),  # Mumbai
+    3: (0.693, 0.61),   # Mumbai
+    4: (0.800, 0.30),   # Pyongyang
+    5: (0.265, 0.31),   # Washington
+    6: (0.500, 0.36),   # Rome
+    7: (0.215, 0.39),   # Washington, jobs
+    8: (0.240, 0.56),   # Caracas
+    9: (0.543, 0.45),   # Gaza
+    10: (0.455, 0.20),  # Geneva
+    12: (0.815, 0.34),  # Seoul
     13: (0.885, 0.76),  # Sydney
     14: (0.523, 0.58),  # Nyala
 }

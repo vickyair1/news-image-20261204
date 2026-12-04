@@ -152,8 +152,8 @@ def sc_mall(d, x, y, w, h):
             wx = mx + 14 + c * 30
             wy = g - mh + 14 + r * 30
             _box(d, wx, wy, wx + 21, wy + 21, (52, 54, 60) if (r + c) % 3 else (150, 176, 200))
-    _flame(d, mx + 56, g - mh - 8, 30, 22)
-    _flame(d, mx + 168, g - mh - 8, 22, 16)
+    _flame(d, mx + 56, g - mh - 8, 42, 28)
+    _flame(d, mx + 168, g - mh - 8, 32, 22)
     for i in range(5):
         _disc(d, mx + 62 + i * 34, g - mh - 34 - i * 3, 18, 8, (150, 150, 158))
     _box(d, x + 20, g - 74, x + 52, g - 42, (36, 72, 150))
@@ -186,8 +186,8 @@ def sc_hormuz(d, x, y, w, h):
     _box(d, hx + 204, hy - 38, hx + 228, hy - 30, (206, 32, 40))
     for i in range(5):
         _disc(d, hx + 34 + i * 20, hy + 8, 3, 3, (250, 210, 90))
-    _star(d, hx + hw + 16, hy + 2, 26, (250, 200, 80))
-    _star(d, hx + hw + 16, hy + 2, 15, (240, 120, 40))
+    _star(d, hx + hw + 16, hy + 2, 34, (250, 200, 80))
+    _star(d, hx + hw + 16, hy + 2, 20, (240, 120, 40))
     d.line([x + 20, y + 34, x + w - 70, y + 34], fill=(246, 238, 218), width=2)
     for i in range(5):
         _disc(d, x + 40 + i * 48, y + 34, 3, 3, (246, 238, 218))
@@ -202,27 +202,41 @@ def sc_hormuz(d, x, y, w, h):
 
 
 def sc_kim(d, x, y, w, h):
+    # Card-scale dawn return: sun, armoured train, destination sign.
     _box(d, x, y, x + w, y + h, (250, 214, 160))
-    _box(d, x, y, x + w, y + 46, (206, 160, 110))
-    _disc(d, x + 52, y + 44, 20, 20, (250, 210, 90))
+    _disc(d, x + 34, y + 20, 15, 15, (250, 210, 90))
+    _box(d, x + 104, y + 6, x + 216, y + 24, WHITE, outline=INK, width=1)
+    d.text((x + 111, y + 10), "TO PYONGYANG", font=F(SANS_B, 10), fill=INK)
+    d.polygon([(x + 220, y + 15), (x + 234, y + 10), (x + 234, y + 20)], fill=RED)
+    ty = y + h - 22
+    _box(d, x + 8, ty, x + w - 8, ty + 16, (34, 92, 58))
+    _box(d, x + 8, ty + 7, x + w - 8, ty + 9, GOLD)
+    for i in range(5):
+        _box(d, x + 18 + i * 44, ty + 3, x + 38 + i * 44, ty + 12, (220, 232, 240))
+    _box(d, x, ty + 17, x + w, y + h, (120, 110, 96))
+
+
+def sc_rbihero(d, x, y, w, h):
+    # Bold hero: RBI tower, giant rate, rising arrow 5.50 -> 6.00.
+    _box(d, x, y, x + w, y + h, (16, 34, 62))
     g = y + h - 34
-    hx, hw, hh = x + w - 132, 108, 50
-    _box(d, hx, g - hh, hx + hw, g, (196, 60, 48))
-    d.polygon([(hx - 10, g - hh), (hx + hw + 10, g - hh), (hx + hw - 18, g - hh - 18), (hx + 18, g - hh - 18)], fill=(150, 40, 36))
-    for i in range(4):
-        _box(d, hx + 12 + i * 24, g - hh + 12, hx + 22 + i * 24, g - 8, (246, 220, 150))
-    _box(d, x + 108, y + 14, x + 240, y + 36, WHITE, outline=INK, width=1)
-    d.text((x + 116, y + 19), "TO PYONGYANG", font=F(SANS_B, 11), fill=INK)
-    d.polygon([(x + 246, y + 25), (x + 262, y + 19), (x + 262, y + 31)], fill=RED)
-    _flag(d, x + w - 44, y + 10, 18, [(206, 32, 40)])
-    _disc(d, x + w - 37, y + 16, 3, 3, (250, 210, 60))
-    ty = g + 2
-    _box(d, x + 10, ty, x + w - 10, ty + 24, (34, 92, 58))
-    _box(d, x + 10, ty + 10, x + w - 10, ty + 13, GOLD)
-    for i in range(7):
-        _box(d, x + 22 + i * 42, ty + 5, x + 44 + i * 42, ty + 18, (220, 232, 240))
-    _box(d, x, g + 28, x + w, y + h, (120, 110, 96))
-    tag(d, x + 8, y + h - 26, "DAWN RETURN")
+    _box(d, x, g, x + w, y + h, (10, 22, 42))
+    hx, hw = x + 26, 128
+    _box(d, hx, g - 86, hx + hw, g, (238, 240, 242))
+    d.polygon([(hx - 10, g - 86), (hx + hw + 10, g - 86), (hx + hw // 2, g - 112)], fill=(150, 160, 175))
+    for i in range(5):
+        _box(d, hx + 14 + i * 24, g - 72, hx + 24 + i * 24, g - 8, (120, 140, 168))
+    d.text((hx + 38, g - 104), "RBI", font=F(SANS_B, 16), fill=NAVY)
+    _disc(d, hx + 64, g - 122, 12, 12, GOLD, outline=(160, 130, 40), width=2)
+    d.text((hx + 56, g - 129), "Rs", font=F(SANS_B, 11), fill=(90, 66, 20))
+    d.text((x + 176, y + 16), "6.00%", font=F(SERIF_B, 44), fill=WHITE)
+    d.text((x + 178, y + 66), "REPO RATE", font=F(SANS_B, 12), fill=GOLD)
+    ax, ay = x + 180, y + 104
+    d.line([ax, ay + 26, ax + 52, ay + 12, ax + 96, ay - 8], fill=(250, 120, 90), width=5)
+    d.polygon([(ax + 96, ay - 8), (ax + 80, ay - 10), (ax + 90, ay + 4)], fill=(250, 120, 90))
+    d.text((ax, ay - 18), "5.50%", font=F(SANS_B, 11), fill=CREAM)
+    d.text((ax + 78, ay + 2), "+50bp", font=F(SANS_B, 13), fill=(250, 170, 130))
+    tag(d, x + 8, y + h - 26, "RBI · MUMBAI · FRIDAY")
 
 
 def sc_senate(d, x, y, w, h):
@@ -420,7 +434,7 @@ def sc_elnino(d, x, y, w, h):
 
 
 SCENES = {
-    "mall": sc_mall, "hormuz": sc_hormuz, "kim": sc_kim,
+    "mall": sc_mall, "hormuz": sc_hormuz, "kim": sc_kim, "rbihero": sc_rbihero,
     "senate": sc_senate, "italy": sc_italy, "jobs": sc_jobs,
     "gonzalez": sc_gonzalez, "gaza": sc_gaza, "chess": sc_chess,
     "bitcoin": sc_bitcoin, "keonhee": sc_keonhee, "rbi": sc_rbi,
@@ -453,17 +467,17 @@ def draw_map(d, x, y, w, h):
         label = str(num)
         tw = d.textlength(label, font=F(SANS_B, 8))
         d.text((px - tw / 2, py - 5), label, font=F(SANS_B, 8), fill=WHITE)
-    d.text((x + 8, y + h - 16), "10 is a market; 15 is global (no pins).",
+    d.text((x + 8, y + h - 16), "11 is a market; 15 is global (no pins).",
            font=F(SANS_I, 8), fill=GREY)
 
 
 # -------------------------------------------------------------- page
 def hero(d, x, y, w, hgt, p):
-    SCENES[p["scene"]](d, x, y, w, 160)
+    SCENES[p["scene"]](d, x, y, w, 168)
     pin_number(d, x + 7, y + 7, p["num"])
-    badge(d, x + w - 7, y + 153, p["badge"], big=True)
-    _box(d, x, y, x + w, y + 160, None, outline=INK)
-    yy = y + 165
+    badge(d, x + w - 7, y + 161, p["badge"], big=True)
+    _box(d, x, y, x + w, y + 168, None, outline=INK)
+    yy = y + 173
     d.text((x, yy), p["kicker"], font=F(SANS_B, 11), fill=RED)
     yy += 15
     head = fit_lines(d, p["headline"], F(SERIF_B, 20), w, 2, f"hero{p['num']} head")
