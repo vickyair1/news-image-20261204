@@ -433,12 +433,99 @@ def sc_elnino(d, x, y, w, h):
     d.text((tx + 26, y + 12), "+3.7C", font=F(SANS_B, 12), fill=WHITE)
 
 
+def sc_jobshero(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (16, 34, 62))
+    axis = y + h - 42
+    d.line([x + 18, axis, x + w - 14, axis], fill=WHITE, width=2)
+    # expected +90k ghost bar
+    ex = x + 44
+    _box(d, ex, axis - 96, ex + 52, axis, (70, 90, 130), outline=(150, 170, 205), width=1)
+    d.text((ex - 2, axis - 112), "+90k", font=F(SANS_B, 13), fill=(170, 195, 230))
+    d.text((ex - 4, axis + 6), "EXPECTED", font=F(SANS_B, 9), fill=(170, 195, 230))
+    # actual -6,000 red bar below axis
+    ax = x + 140
+    _box(d, ax, axis, ax + 52, axis + 26, (226, 60, 50))
+    d.text((ax - 8, axis + 30), "ACTUAL", font=F(SANS_B, 9), fill=(255, 170, 160))
+    # giant figure
+    d.text((x + 202, y + 28), "-6,000", font=F(SERIF_B, 33), fill=WHITE)
+    d.text((x + 204, y + 70), "jobs in November", font=F(SANS_B, 12), fill=GOLD)
+    d.text((x + 204, y + 88), "jobless rate 4.0%", font=F(SANS, 11), fill=CREAM)
+    d.line([(x + 108, axis - 96), (x + 140, axis + 2)], fill=(226, 60, 50), width=3)
+    d.polygon([(x + 140, axis + 2), (x + 124, axis - 4), (x + 132, axis - 14)], fill=(226, 60, 50))
+
+
+def sc_papua(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (196, 208, 220))
+    # ridges
+    d.polygon([(x, y + h - 58), (x + 70, y + 34), (x + 140, y + h - 58)], fill=(90, 110, 96))
+    d.polygon([(x + 100, y + h - 58), (x + 190, y + 20), (x + 280, y + h - 58)], fill=(70, 94, 82))
+    d.polygon([(x + 230, y + h - 58), (x + 300, y + 44), (x + w, y + h - 58)], fill=(90, 110, 96))
+    _box(d, x, y + h - 58, x + w, y + h, (150, 140, 110))
+    # smoke column
+    for i in range(5):
+        _disc(d, x + 196 + i * 4, y + 66 - i * 13, 13 - i, 9 - i // 2, (120, 122, 126))
+    _flame(d, x + 196, y + h - 56, 26, 12)
+    _flame(d, x + 210, y + h - 56, 18, 9)
+    # displacement tents
+    for i, tx in enumerate([x + 16, x + 66, x + 116, x + 166]):
+        ty = y + h - 34
+        d.polygon([(tx, ty + 20), (tx + 20, ty), (tx + 40, ty + 20)], fill=(232, 226, 206), outline=(120, 110, 84))
+        d.polygon([(tx + 16, ty + 20), (tx + 20, ty + 10), (tx + 24, ty + 20)], fill=(90, 80, 60))
+    d.text((x + 36, y + 10), "11,111 DISPLACED", font=F(SANS_B, 12), fill=NAVY)
+
+
+def sc_kospi(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (250, 246, 235))
+    pts = [(x + 12, y + 34), (x + 52, y + 22), (x + 88, y + 12), (x + 118, y + 16),
+           (x + 150, y + 30), (x + 182, y + 44), (x + w - 56, y + h - 10)]
+    d.line(pts, fill=RED, width=4)
+    d.polygon([(x + w - 56, y + h - 10), (x + w - 72, y + h - 12), (x + w - 62, y + h - 24)], fill=RED)
+    d.line([x + 10, y + h - 8, x + w - 50, y + h - 8], fill=INK, width=2)
+    d.text((x + w - 48, y + 10), "5,241", font=F(SERIF_B, 16), fill=INK)
+    d.text((x + w - 48, y + 30), "close", font=F(SANS_B, 10), fill=GREY)
+
+
+def sc_wool(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (20, 60, 40))
+    cx, cy = x + 52, y + h // 2
+    d.polygon([(cx - 26, cy - 22), (cx + 26, cy - 22), (cx + 26, cy + 4),
+               (cx, cy + 24), (cx - 26, cy + 4)], fill=(240, 244, 240), outline=GOLD, width=2)
+    _box(d, cx - 9, cy - 2, cx + 9, cy + 12, (168, 24, 44))
+    d.arc([cx - 7, cy - 14, cx + 7, cy + 2], start=180, end=360, fill=(168, 24, 44), width=3)
+    _disc(d, cx, cy + 5, 3, 3, WHITE)
+    d.text((x + 96, y + 8), "14M", font=F(SERIF_B, 26), fill=WHITE)
+    d.text((x + 98, y + 38), "hacked", font=F(SANS_B, 11), fill=GOLD)
+    # price tag slashed
+    tx, ty = x + w - 52, y + 12
+    d.polygon([(tx, ty), (tx + 34, ty), (tx + 40, ty + 16), (tx + 6, ty + 16)], fill=(250, 210, 60))
+    d.line([tx - 2, ty + 18, tx + 42, ty - 2], fill=(226, 60, 50), width=3)
+
+
+def sc_court(d, x, y, w, h):
+    _box(d, x, y, x + w, y + h, (232, 226, 206))
+    g = y + h - 10
+    hx, hw = x + 30, 150
+    d.polygon([(hx - 8, g - 34), (hx + hw + 8, g - 34), (hx + hw // 2, g - 52)], fill=(150, 130, 100))
+    _box(d, hx, g - 34, hx + hw, g - 28, (222, 210, 182))
+    for i in range(6):
+        _box(d, hx + 10 + i * 24, g - 26, hx + 18 + i * 24, g - 4, (170, 150, 115))
+    _box(d, hx - 6, g - 4, hx + hw + 6, g, (150, 130, 100))
+    # gavel
+    gx, gy = x + w - 56, y + 12
+    d.line([gx + 22, gy + 30, gx + 4, gy + 12], fill=(90, 66, 38), width=5)
+    _box(d, gx - 4, gy, gx + 16, gy + 10, (90, 66, 38))
+    _box(d, gx - 8, gy + 32, gx + 26, gy + 38, (90, 66, 38))
+    d.text((x + w - 52, y + h - 22), "14:30", font=F(SANS_B, 12), fill=RED)
+
+
 SCENES = {
     "mall": sc_mall, "hormuz": sc_hormuz, "kim": sc_kim, "rbihero": sc_rbihero,
     "senate": sc_senate, "italy": sc_italy, "jobs": sc_jobs,
     "gonzalez": sc_gonzalez, "gaza": sc_gaza, "chess": sc_chess,
     "bitcoin": sc_bitcoin, "keonhee": sc_keonhee, "rbi": sc_rbi,
     "sydney": sc_sydney, "darfur": sc_darfur, "elnino": sc_elnino,
+    "jobshero": sc_jobshero, "papua": sc_papua, "kospi": sc_kospi,
+    "wool": sc_wool, "court": sc_court,
 }
 
 
@@ -467,7 +554,7 @@ def draw_map(d, x, y, w, h):
         label = str(num)
         tw = d.textlength(label, font=F(SANS_B, 8))
         d.text((px - tw / 2, py - 5), label, font=F(SANS_B, 8), fill=WHITE)
-    d.text((x + 8, y + h - 16), "11 is a market; 15 is global (no pins).",
+    d.text((x + 8, y + h - 16), "15 is global (no pin).",
            font=F(SANS_I, 8), fill=GREY)
 
 
